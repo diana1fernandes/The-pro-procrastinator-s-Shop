@@ -89,11 +89,12 @@ h1, h2 {
   overflow: hidden;
   width: 74%;
   max-width: 1423.7px;
+  margin: 0 auto 33.1px auto;
+  padding: 40px;
+  flex: 1;
   display: flex;
   flex-direction: column;
   margin: 0 auto 33.1px auto;
-  flex: 1;
-  padding: 40px;
   background-color: var(--purple);
   background-image:
     linear-gradient(rgba(255,255,255,0.25) 1px, transparent 1px),
@@ -162,7 +163,8 @@ h1, h2 {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 40px;
+  margin-top: auto;
+  padding-top: 40px;
   font-size: 15px;
   padding-right: 8%;
 }
@@ -181,6 +183,7 @@ h1, h2 {
 .page-title {
   font-size: 48px;
   margin-bottom: 25px;
+  padding: 0 8%;
 }
 
 .product-grid {
