@@ -1,35 +1,31 @@
+// ---------- 1. PRODUCTS ----------
 const products = {
   sticker: {
     name: "Lets run away sticker",
     price: 5,
     image: "images/sticker.png",
-    details: "4" Printed on vinyl. Waterproof, scratch-proof and long-lasting."
+    details: "Printed on vinyl. Waterproof, scratch-proof and long-lasting."
   },
-  print: {
-    name: "Dunks",
+  dunks: {
+    name: "Dunks sticker",
     price: 4,
-    image: "images/print.png",
-    details: "3" vinyl soft touvh sticker."
+    image: "images/dunks.png",
+    details: "Printed on vinyl. Waterproof, scratch-proof and long-lasting."
   },
-  keycharm: {
-    name: "Raven",
+  raven: {
+    name: "Raven sticker",
     price: 5,
-    image: "images/keycharm.png",
-    details: "4" matte sticker. Waterproof, scratch-proof and long-lasting."
+    image: "images/raven.png",
+    details: "Printed on vinyl. Waterproof, scratch-proof and long-lasting."
   }
 };
 
-// Turns 5 into "$5.00"
 function money(number) {
   return "$" + number.toFixed(2);
 }
 
-
-// =====================================================
-// 2. THE CART
-// It looks like this:  { sticker: 2, print: 1 }
-// (product id : how many)
-// =====================================================
+// ---------- 2. CART ----------
+// The cart looks like this: { sticker: 2, raven: 1 }
 let cart = JSON.parse(localStorage.getItem("shopCart")) || {};
 
 function saveCart() {
@@ -37,8 +33,8 @@ function saveCart() {
   showCart();
 }
 
-function addToCart(id, qty) {
-  cart[id] = (cart[id] || 0) + qty;
+function addToCart(id, amount) {
+  cart[id] = (cart[id] || 0) + amount;
   saveCart();
 }
 
@@ -63,7 +59,6 @@ function getTotal() {
   return total;
 }
 
-// Draws the cart panel and updates the number on the cart button
 function showCart() {
   let html = "";
   let count = 0;
@@ -102,15 +97,12 @@ function toggleCart() {
   document.getElementById("cart-drawer").classList.toggle("open");
 }
 
-
-// =====================================================
-// 3. PRODUCT PAGE
-// The link looks like product.html?id=sticker
-// =====================================================
+// ---------- 3. PRODUCT PAGE ----------
 let currentId = "sticker";
 let qty = 1;
 
 if (document.getElementById("product-name")) {
+  // reads the id from the link, e.g. product.html?id=raven
   const params = new URLSearchParams(window.location.search);
   currentId = params.get("id") || "sticker";
 
@@ -133,10 +125,7 @@ function addCurrentProduct() {
   document.getElementById("cart-drawer").classList.add("open");
 }
 
-
-// =====================================================
-// 4. CHECKOUT PAGE
-// =====================================================
+// ---------- 4. CHECKOUT PAGE ----------
 if (document.getElementById("checkout-items")) {
   let html = "";
   for (let id in cart) {
@@ -151,7 +140,7 @@ if (document.getElementById("checkout-items")) {
   document.getElementById("sum-total").textContent = money(getTotal());
 
   document.getElementById("checkout-form").onsubmit = function (event) {
-    event.preventDefault();   // stops the page from reloading
+    event.preventDefault();
 
     if (getTotal() === 0) {
       alert("Your cart is empty!");
@@ -172,9 +161,6 @@ if (document.getElementById("checkout-items")) {
   };
 }
 
-
-// =====================================================
-// 5. START when the page loads
-// =====================================================
+// ---------- 5. START ----------
 showCart();
 document.getElementById("cart-button").onclick = toggleCart;
